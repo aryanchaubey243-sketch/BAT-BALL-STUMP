@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Bat Ball Stump</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      text-align: center;
+
+    }
+
+    #bat {
+      background-image: url(bat.jpeg);
+      background-repeat: no-repeat;
+
+
+    }
+
+    #ball {
+      background-image: url(ball.jpeg);
+      background-repeat: no-repeat;
+
+    }
+
+    #stump {
+      background-image: url(stump.jpeg);
+      background-repeat: no-repeat;
+    }
+
+    #btn {
+      background-color: aquamarine;
+      text-align: center;
+    }
+
+    button {
+      height: 147px;
+      width: 147px;
+      text-align: center;
+      border-radius: 40px;
+      margin: 0px 3px 0px 3px;
+
+    }
+
+    #dv {
+      border: 4px solid black;
+      height: 250px;
+      width: 100%;
+      margin-top: 4px;
+      background-color: antiquewhite;
+    }
+
+    #bat,
+    #ball,
+    #stump {
+      color: transparent;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Bat,Ball and Stump</h1>
+  <button id="bat" onclick="playGame('Bat')">Bat
+  </button>
+  <button id="ball" onclick=" playGame('Ball') ">Ball</button>
+  <button id="stump" onclick="playGame('Stump')  ">stump</button>
+  <button id="btn" onclick="newGame()">New Game</button>
+  <div id="dv">
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+  </div>
+  <script src="script.js">
+    let scoreStr = localStorage.getItem('score');
+    console.log(scoreStr)
+    let score = JSON.parse(scoreStr) || {
+      win: 0,
+      lose: 0,
+      tie: 0,
+    };
+    //   if(scoreStr!==null){
+    //  score= JSON.parse(scoreStr);
+    //   }else{
+    //    score = {
+    //     win: 0,
+    //     lose: 0,
+    //     tie: 0,
+    //   };
+    // }
+    function playGame(youChoose) {
+      let computerGenerate = Math.random() * 3;
+      let computerchoose;
+      if (computerGenerate >= 0 && computerGenerate < 1) {
+        computerchoose = 'Bat';
+      }
+      else if (computerGenerate >= 1 && computerGenerate < 2) {
+        computerchoose = 'Ball';
+      }
+      else {
+        computerchoose = 'Stump';
+      }
+
+      if (computerchoose === youChoose) {
+        score.tie++;
+        localStorage.setItem('score', JSON.stringify(score));
+        document.querySelector('#user-move').innerText = `You have chosen ${youChoose}`;
+        document.querySelector('#computer-move').innerText = `Computer choice is  ${computerchoose}`;
+        document.querySelector('#result').innerText = `You Lose`;
+        document.querySelector('#score').innerText = ` No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+      }
+      else if (computerchoose === 'Ball' && youChoose === 'Stump') {
+        score.lose++;
+        localStorage.setItem('score', JSON.stringify(score));
+        document.querySelector('#user-move').innerText = `You have chosen ${youChoose}`;
+        document.querySelector('#computer-move').innerText = `Computer choice is  ${computerchoose}`;
+        document.querySelector('#result').innerText = `You Lose`;
+        document.querySelector('#score').innerText = ` No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+      }
+      else if (computerchoose === 'Bat' && youChoose === 'Ball') {
+        score.lose++;
+        localStorage.setItem('score', JSON.stringify(score));
+        document.querySelector('#user-move').innerText = `You have chosen ${youChoose}`;
+        document.querySelector('#computer-move').innerText = `Computer choice is  ${computerchoose}`;
+        document.querySelector('#result').innerText = `You Lose`;
+        document.querySelector('#score').innerText = ` No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+      }
+      else if (computerchoose === 'Stump' && youChoose === 'Bat') {
+        score.lose++;
+        localStorage.setItem('score', JSON.stringify(score));
+        document.querySelector('#user-move').innerText = `You have chosen ${youChoose}`;
+        document.querySelector('#computer-move').innerText = `Computer choice is  ${computerchoose}`;
+        document.querySelector('#result').innerText = `You Lose`;
+        document.querySelector('#score').innerText = ` No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+      }
+      else {
+        score.win++;
+        localStorage.setItem('score', JSON.stringify(score));
+        document.querySelector('#user-move').innerText = `You have chosen ${youChoose}`;
+        document.querySelector('#computer-move').innerText = `Computer choice is  ${computerchoose}`;
+        document.querySelector('#result').innerText = `You Win`;
+        document.querySelector('#score').innerText = ` No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+
+      }
+
+
+    }
+    function newGame() {
+      score = {
+        win: 0,
+        lose: 0,
+        tie: 0
+      };
+
+      localStorage.clear();
+
+      document.querySelector('#user-move').innerText = '';
+      document.querySelector('#computer-move').innerText = '';
+      document.querySelector('#result').innerText = '';
+      document.querySelector('#score').innerText =
+        `No of Matches Won ${score.win}, Lost: ${score.lose}, Ties: ${score.tie}`;
+    }
+  </script>
+
+</body>
+
+</html>
